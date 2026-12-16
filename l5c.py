@@ -13,3 +13,11 @@ print(encoded)
 decoded = from_hex(encoded)
 print(decoded)
 
+
+with open("secret.txt", "w") as f:
+	f.write(f"{encoded}\n")
+
+with open("secret.txt", "r") as f:
+	contents = f.read().strip()
+	print(f"{from_hex(contents)}")
+
